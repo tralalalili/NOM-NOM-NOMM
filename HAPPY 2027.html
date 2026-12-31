@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>masak dan makan bareng nasgor pertama di 2027!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100dvh;
+            width: 100vw;
+            background-color: #FDE8EF;
+            touch-action: none;
+        }
+        /* Pola dinding keramik dapur (Cotton Candy Pastel: Baby Blue & Blush Pink) */
+        .kitchen-wall {
+            background-color: #E3F0FB;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.55) 1.5px, transparent 1.5px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.55) 1.5px, transparent 1.5px),
+                linear-gradient(180deg, #CFE4F7 0%, #FDE4EC 65%, #FFF1F5 100%);
+            background-size: 36px 36px, 36px 36px, 100% 100%;
+        }
+        /* Pola meja dapur (Soft Rose Pastel) */
+        .kitchen-counter {
+            background: linear-gradient(180deg, #FAD2E1 0%, #F5C2D4 100%);
+            border-top: 4px solid #5B6B7C;
+            box-shadow: inset 0 8px 0 rgba(255,255,255,0.5);
+        }
+        h1, h2, .font-cute {
+            font-family: 'Mali', cursive;
+            letter-spacing: 0.01em;
+        }
+        /* Tombol gaya pastel soft */
+        .btn-game {
+            border: 2.5px solid #5B6B7C;
+            box-shadow: 0 4px 0 #5B6B7C;
+            transition: transform 0.08s, box-shadow 0.08s;
+        }
+        .btn-game:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #5B6B7C;
+        }
+        /* Dekorasi melayang (Hati & Bintang Soft) */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(10deg); }
+        }
+        .float-decor {
+            animation: floatSlow 3.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+        /* Animasi api kompor */
+        @keyframes flicker {
+            0%, 100% { transform: scaleY(1) scaleX(1); }
+            50% { transform: scaleY(1.18) scaleX(0.92); }
+        }
+        .flame {
+            transform-origin: bottom center;
+            animation: flicker 0.35s ease-in-out infinite;
+        }
+        /* Animasi uap panas naik */
+        @keyframes steamRise {
+            0% { transform: translateY(0) scale(0.8); opacity: 0.7; }
+            100% { transform: translateY(-55px) scale(1.6); opacity: 0; }
+        }
+        .steam {
+            animation: steamRise 1.4s ease-out infinite;
+        }
+        /* Animasi partikel mental */
+        @keyframes particlePop {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0.3); opacity: 0; }
+        }
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: particlePop 0.55s ease-out forwards;
+            z-index: 40;
+        }
+        /* Animasi pop modal */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.85) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop {
+            animation: popIn 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        /* Animasi goyang */
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-4deg) scale(1.03); }
+            75% { transform: rotate(4deg) scale(1.03); }
+        }
+        .animate-shake {
+            animation: shake 0.16s ease-in-out;
+        }
+        /* Animasi karakter bernapas */
+        @keyframes breathe {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+        .chef-breathe {
+            animation: breathe 2.2s ease-in-out infinite;
+        }
+        @keyframes chefJump {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            40% { transform: translateY(-14px) rotate(-5deg); }
+            70% { transform: translateY(-5px) rotate(4deg); }
+        }
+        .chef-jump {
+            animation: chefJump 0.35s ease-out;
+        }
+        /* Animasi baru: Goyangan kocok telur & tabur bumbu */
+        @keyframes whiskSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .animate-whisk {
+            animation: whiskSpin 0.45s linear infinite;
+        }
+        @keyframes bounceSoft {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-10px) scale(1.06); }
+        }
+        .animate-bounce-soft {
+            animation: bounceSoft 0.6s ease-in-out infinite;
+        }
+        @keyframes splash {
+            0% { transform: scale(0.5); opacity: 1; }
+            100% { transform: scale(1.8); opacity: 0; }
+        }
+        .animate-splash {
+            animation: splash 0.45s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="flex flex-col justify-between relative">
+
+    <!-- ==========================================
+         BAGIAN ATAS: DINDING DAPUR & HUD
+         ========================================== -->
+    <div class="kitchen-wall w-full flex-1 flex flex-col justify-between relative overflow-hidden">
+        
+        <!-- Dekorasi Hati & Bintang Melayang di Background -->
+        <div class="float-decor absolute top-16 left-6 text-2xl text-[#F9A8D4] opacity-75">♥</div>
+        <div class="float-decor absolute top-28 right-8 text-xl text-[#93C5FD] opacity-75" style="animation-delay: 0.8s">✦</div>
+        <div class="float-decor absolute top-40 left-12 text-lg text-[#BFDBFE] opacity-70" style="animation-delay: 1.4s">★</div>
+        <div class="float-decor absolute bottom-12 right-12 text-2xl text-[#FBCFE8] opacity-75" style="animation-delay: 0.5s">♥</div>
+
+        <!-- Top HUD Bar (Step & Progress) -->
+        <div class="w-full px-4 pt-4 flex items-center justify-between z-20 max-w-lg mx-auto">
+            <div class="bg-white/95 border-2 border-[#8A9FB5] px-3 py-1 rounded-full shadow-[2px_2px_0_#CBD5E1] flex items-center gap-2">
+                <span class="text-xs font-bold text-[#64748B]">step</span>
+                <span id="step-indicator" class="text-sm font-bold text-[#EC4899]">?</span>
+            </div>
+            <div class="flex-1 mx-3 h-4 bg-white/95 border-2 border-[#8A9FB5] rounded-full overflow-hidden shadow-[2px_2px_0_#CBD5E1]">
+                <div id="overall-progress" class="h-full bg-gradient-to-r from-[#60A5FA] to-[#F472B6] transition-all duration-300" style="width: 0%;"></div>
+            </div>
+            <!-- Tombol Play/Mute Musik Latar (Glue Song) -->
+            <button id="bgm-btn" onclick="toggleBGM()" class="bg-white/95 border-2 border-[#8A9FB5] w-8 h-8 rounded-full shadow-[2px_2px_0_#CBD5E1] flex items-center justify-center text-sm active:scale-95 transition-transform" title="Putar / Matikan Musik">
+                🔇
+            </button>
+        </div>
+
+        <!-- Elemen Audio Latar (Taruh file glue-song.mp3 di folder yang sama dengan index.html) -->
+        <audio id="bg-music" loop preload="auto">
+            <source src="glue-song.mp3" type="audio/mpeg">
+        </audio>
+
+        <!-- Balon Ucapan Koki & Karakter -->
+        <div class="flex flex-col items-center justify-end flex-1 relative z-10 px-4">
+            <div id="chef-speech" class="bg-white/95 border-2 border-[#8A9FB5] rounded-2xl px-4 py-2 mb-2 max-w-[290px] text-center text-xs sm:text-sm font-bold text-[#334155] shadow-[3px_3px_0_#CBD5E1] relative">
+                Hai! Sebelum mulai, tebak dulu yuk web ini mau ngapain?
+            </div>
+
+            <!-- Ilustrasi Couple: Cowok (Ramah, Kaos Hitam, Jeans, Kulit Cokelat Gelap) + Kucing Putih Lucu -->
+            <div id="chef-avatar" class="w-48 h-28 sm:w-56 sm:h-32 chef-breathe -mb-2 relative z-10 flex items-end justify-center gap-2">
+                <!-- KARAKTER COWOK (RAMAH & MANIS) -->
+                <svg viewBox="0 0 110 120" class="w-24 h-28 sm:w-28 sm:h-32 drop-shadow-md">
+                    <!-- Topi Koki -->
+                    <path d="M27,42 C16,22 39,10 55,18 C71,10 94,22 83,42 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <rect x="28" y="38" width="54" height="10" rx="3" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+                    <!-- Rambut Hitam Cool -->
+                    <path d="M26,50 Q55,39 84,50 L85,65 Q55,54 25,65 Z" fill="#111827" stroke="#1E293B" stroke-width="3"/>
+                    <!-- Telinga (Kulit Cokelat Gelap) -->
+                    <circle cx="27" cy="68" r="5.5" fill="#8D5524" stroke="#1E293B" stroke-width="3"/>
+                    <circle cx="83" cy="68" r="5.5" fill="#8D5524" stroke="#1E293B" stroke-width="3"/>
+                    <!-- Wajah (Kulit Cokelat Gelap) -->
+                    <circle cx="55" cy="68" r="25" fill="#8D5524" stroke="#1E293B" stroke-width="3.5"/>
+                    <!-- Alis Ramah & Santai -->
+                    <path d="M39,60 Q44,57 49,60" fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M61,60 Q66,57 71,60" fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Pipi Hangat -->
+                    <ellipse cx="40" cy="73" rx="4" ry="2.2" fill="#E17055" opacity="0.5"/>
+                    <ellipse cx="70" cy="73" rx="4" ry="2.2" fill="#E17055" opacity="0.5"/>
+                    <!-- Mata Berbinar Ramah -->
+                    <circle cx="44" cy="67" r="3.4" fill="#111827"/>
+                    <circle cx="66" cy="67" r="3.4" fill="#111827"/>
+                    <circle cx="45.2" cy="65.6" r="1.2" fill="#FFFFFF"/>
+                    <circle cx="67.2" cy="65.6" r="1.2" fill="#FFFFFF"/>
+                    <!-- Senyum Manis -->
+                    <path id="chef-mouth" d="M47,78 Q55,86 63,78" fill="none" stroke="#1E293B" stroke-width="3.2" stroke-linecap="round"/>
+                    <!-- Baju / Kaos Hitam -->
+                    <path d="M20,108 C20,89 90,89 90,108 L90,115 L20,115 Z" fill="#111827" stroke="#1E293B" stroke-width="3.5"/>
+                    <!-- Celana / Jeans Biru Gelap -->
+                    <rect x="26" y="108" width="58" height="12" rx="2" fill="#1D4ED8" stroke="#1E293B" stroke-width="3"/>
+                    <line x1="55" y1="108" x2="55" y2="120" stroke="#1E293B" stroke-width="3"/>
+                </svg>
+
+                <!-- KUCING PUTIH LUCU -->
+                <svg id="cat-avatar" viewBox="0 0 110 120" class="w-20 h-24 sm:w-24 sm:h-28 drop-shadow-md transition-transform">
+                    <!-- Ekor -->
+                    <path d="M82,102 Q100,90 92,72" fill="none" stroke="#1E293B" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M82,102 Q100,90 92,72" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+                    <!-- Telinga Kiri & Kanan -->
+                    <path d="M28,62 L24,36 L46,48 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M31,56 L29,43 L41,50 Z" fill="#FBCFE8"/>
+                    <path d="M82,62 L86,36 L64,48 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M79,56 L81,43 L69,50 Z" fill="#FBCFE8"/>
+                    <!-- Badan -->
+                    <ellipse cx="55" cy="96" rx="27" ry="20" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+                    <!-- Kepala -->
+                    <ellipse cx="55" cy="67" rx="30" ry="24" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+                    <!-- Pipi Pink -->
+                    <ellipse id="cat-blush-l" cx="38" cy="72" rx="5" ry="2.8" fill="#FBCFE8" opacity="0.9"/>
+                    <ellipse id="cat-blush-r" cx="72" cy="72" rx="5" ry="2.8" fill="#FBCFE8" opacity="0.9"/>
+                    <!-- Mata Normal -->
+                    <g id="cat-eyes-normal">
+                        <circle cx="43" cy="65" r="3.8" fill="#1E293B"/>
+                        <circle cx="67" cy="65" r="3.8" fill="#1E293B"/>
+                        <circle cx="44.2" cy="63.5" r="1.4" fill="#FFFFFF"/>
+                        <circle cx="68.2" cy="63.5" r="1.4" fill="#FFFFFF"/>
+                    </g>
+                    <!-- Mata Senyum Imut (Muncul saat BENAR) -->
+                    <g id="cat-eyes-happy" class="hidden" stroke="#1E293B" stroke-width="3.2" fill="none" stroke-linecap="round">
+                        <path d="M37,66 Q43,58 49,66"/>
+                        <path d="M61,66 Q67,58 73,66"/>
+                    </g>
+                    <!-- Alis Marah/Ketok (Muncul saat SALAH) -->
+                    <g id="cat-brows-angry" class="hidden" stroke="#1E293B" stroke-width="3.2" fill="none" stroke-linecap="round">
+                        <line x1="36" y1="56" x2="48" y2="62"/>
+                        <line x1="74" y1="56" x2="62" y2="62"/>
+                    </g>
+                    <!-- Hidung Pink & Mulut Kucing (w) -->
+                    <polygon points="52,70 58,70 55,74" fill="#F472B6"/>
+                    <path id="cat-mouth" d="M49,75 Q52,79 55,75 Q58,79 61,75" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+                    <!-- Kumis -->
+                    <line x1="20" y1="68" x2="31" y2="70" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="21" y1="74" x2="31" y2="74" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="90" y1="68" x2="79" y2="70" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="89" y1="74" x2="79" y2="74" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+                    <!-- Pita / Lonceng Mini Soft Pink -->
+                    <circle cx="55" cy="89" r="4.5" fill="#F472B6" stroke="#1E293B" stroke-width="2"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         BAGIAN BAWAH: MEJA DAPUR & AREA INTERAKSI
+         ========================================== -->
+    <div class="kitchen-counter w-full h-[56dvh] min-h-[340px] relative flex flex-col items-center justify-center px-4 py-3 z-20">
+        <!-- Container Game Dinamis -->
+        <div id="game-area" class="w-full max-w-md h-full flex flex-col items-center justify-center relative">
+            <!-- Diisi otomatis oleh JavaScript -->
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL POP-UP PERTANYAAN (BUMBU RAHASIA)
+         ========================================== -->
+    <div id="question-modal" class="fixed inset-0 bg-[#2D1E17]/70 backdrop-blur-sm hidden items-center justify-center z-50 p-5">
+        <div class="bg-[#FFFDF9] rounded-3xl p-6 max-w-sm w-full text-center border-[4px] border-[#2D1E17] shadow-[8px_8px_0_#2D1E17] animate-pop relative">
+            <span class="inline-block bg-[#FFE066] border-2 border-[#2D1E17] text-[#2D1E17] text-xs font-bold px-3 py-1 rounded-full mb-2 uppercase">
+                bumbu rahasia
+            </span>
+            <!-- Kucing Putih Interaktif di Pop-Up -->
+            <div class="flex justify-center mb-2">
+                <svg id="modal-cat-avatar" viewBox="0 0 110 115" class="w-16 h-16 drop-shadow-sm transition-transform">
+                    <path d="M82,102 Q100,90 92,72" fill="none" stroke="#1E293B" stroke-width="11" stroke-linecap="round"/>
+                    <path d="M82,102 Q100,90 92,72" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M28,62 L24,36 L46,48 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M31,56 L29,43 L41,50 Z" fill="#FBCFE8"/>
+                    <path d="M82,62 L86,36 L64,48 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5" stroke-linejoin="round"/>
+                    <path d="M79,56 L81,43 L69,50 Z" fill="#FBCFE8"/>
+                    <ellipse cx="55" cy="96" rx="27" ry="18" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+                    <ellipse cx="55" cy="67" rx="30" ry="24" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+                    <ellipse cx="38" cy="72" rx="5" ry="2.8" fill="#FBCFE8" opacity="0.9"/>
+                    <ellipse cx="72" cy="72" rx="5" ry="2.8" fill="#FBCFE8" opacity="0.9"/>
+                    <g id="mcat-eyes-normal">
+                        <circle cx="43" cy="65" r="3.8" fill="#1E293B"/>
+                        <circle cx="67" cy="65" r="3.8" fill="#1E293B"/>
+                        <circle cx="44.2" cy="63.5" r="1.4" fill="#FFFFFF"/>
+                        <circle cx="68.2" cy="63.5" r="1.4" fill="#FFFFFF"/>
+                    </g>
+                    <g id="mcat-eyes-happy" class="hidden" stroke="#1E293B" stroke-width="3.2" fill="none" stroke-linecap="round">
+                        <path d="M37,66 Q43,58 49,66"/>
+                        <path d="M61,66 Q67,58 73,66"/>
+                    </g>
+                    <g id="mcat-brows-angry" class="hidden" stroke="#1E293B" stroke-width="3.2" fill="none" stroke-linecap="round">
+                        <line x1="36" y1="56" x2="48" y2="62"/>
+                        <line x1="74" y1="56" x2="62" y2="62"/>
+                    </g>
+                    <polygon points="52,70 58,70 55,74" fill="#F472B6"/>
+                    <path id="mcat-mouth" d="M49,75 Q52,79 55,75 Q58,79 61,75" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+                    <line x1="20" y1="68" x2="31" y2="70" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="21" y1="74" x2="31" y2="74" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="90" y1="68" x2="79" y2="70" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="89" y1="74" x2="79" y2="74" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+                    <circle cx="55" cy="89" r="4.5" fill="#F472B6" stroke="#1E293B" stroke-width="2"/>
+                </svg>
+            </div>
+            <h2 id="q-text" class="text-lg font-bold text-[#2D1E17] mb-4 leading-snug"></h2>
+            <div id="q-body"></div>
+            <p id="q-feedback" class="text-sm font-bold mt-3 hidden"></p>
+        </div>
+    </div>
+
+    <script>
+        /* =====================================================================
+           KONFIGURASI GAME & PERTANYAAN (EDIT DI SINI YA!)
+           ===================================================================== */
+        const gameConfig = {
+            namaPacar: "sayang", // Ganti dengan panggilan lucumu
+            noWhatsAppKamu: "6285156879265",  // Contoh: "6281234567890" (tanpa tanda + atau spasi)
+            pesanAkhir: "happy 1 year + 2 months since october 2025! alsooo, happy new year 2027 sayanggg! thaaank u sooo so much for being my lovely person to spend all these many moments with. here's to more memories and more nasi goreng together",
+            catatanDariAku: "another year, another chapter for us! semoga di 2027 banyak hal baik datang ke pacarku sayang, kuliah makin lancar, rezeki makin banyak, n semua yg lagi diusahakan bisa membuahkan hasil yg indah. mungkin bakal ada banyak kesibukan di tahun ini, but i hope us tetap bisa nyempetin waktu buat satu sama lain. let's keep being each other's favorite distraction, shall we? ♡💐",
+            questions: [
+                {
+                    type: "quiz",
+                    question: "easy questionsss, di tahun ini kita udah berapa kali main BERDUA di luar kota semarang?",
+                    options: [
+                        { text: "3 kayaknya", correct: true, feedback: "yayy!!! di little ranch, saloka, telomoyo-solo!!! bener kannn?!" },
+                        { text: "2 kali, fix", correct: false, feedback: "wahhh parah kamu kelupaan!! coba inget lagii ah" },
+                        { text: "pasti 5 dongggg", correct: false, feedback: "hhh emg iy? kmn aj tu, km slh bw org klik????" }
+                    ],
+                    balasanKamu: "welll aku masih inget bgt tripnya kita! itu ga akan terlupakan bagi aku, since aku jarang bgt main ke luar kota sama temen.... and now it happened bcs of inisiatif kamu! tysmmm udah banyak luangin effort kamu selama trip jauh kitaaaa, i cant wait for another trips di 2027 nanti! me love youuuu"
+                },
+                {
+                    type: "essay",
+                    question: "any BAD habit that we / you / me should LEAVE before enters 2027?",
+                    placeholder: "jujuurrr ajaaa, no hard feelings!!! jawabnya jangan singkat! detail aje, abis ini kamu akan liat jawabanku",
+                    balasanKamu: "wkwkwkwkwkkwkwkwkwkwkw kalo dr habit lika yg jelek itu... me being grumpyyyy trs ngaruh ke komunikasi kita, itu sering bgt sih (kamu sendiri jg sering negur aku). sama, ada kalanya aku banyak berharap ke kamu bisa ini itu ini itu, then aku kesel sendiri n not talking to u.. padahal kamu jg ga salah apa2...  terus banyak bgt berantemnya di chat karena miskom, tapi lagi2 lebih byk kamu yg ngalah buat minta maaf duluan. sebenernya udah aku tumpah2in ya di list 20 dosa itu, tapi aku wes lali. dah ah aku malu, aku minta maaf kalo aku banyak salah sm km... bye"
+                },
+                {
+                    type: "quiz",
+                    question: "apa yang sering kamu lakuin ke aku kalo tau aku lagi bad mood?",
+                    options: [
+                        { text: "ngajak makannn bareng", correct: true, feedback: "bener bgt, kamu emg top 1 sponsor perut aku, makasih banyaaak sayaaangggg" },
+                        { text: "motoran jalan2", correct: true, feedback: "ini seruuu BGTTT, apalagi kalo malem biasanyaa pas di gombel! hirup angin, sejukkk!!! makasihh sayang inisiatifnyaaa!!!" },
+                        { text: "nyamperin ke rumah, dengerin aku cerita, bawain makan", correct: true, feedback: "yupppp ini juga seringgg bgt kamu lakuin di gombel, bude saksinya sampe hafal. makasih sayaaangg selalu ngeluangin waktu buat akuuu!" }
+                    ],
+                    balasanKamu: "jujurrr ya semua opsi yg kamu klik itu ga ada yg salah hahahaa alias 3 opsi itu bener semuaaa, xixixix easy for u"
+                },
+                {
+                    type: "essay",
+                    question: "describe our relationship in 3 words!",
+                    placeholder: "opoooo??",
+                    balasanKamu: "eat, silly, comfort"
+                }
+            ]
+        };
+
+        /* =====================================================================
+           ELEMEN DOM, STATE, & FUNGSI BANTU
+           ===================================================================== */
+        const stepIndicator = document.getElementById('step-indicator');
+        const overallProgress = document.getElementById('overall-progress');
+        const gameArea = document.getElementById('game-area');
+        const chefSpeech = document.getElementById('chef-speech');
+        const chefAvatar = document.getElementById('chef-avatar');
+
+        let essayAnswers = [];
+        let currentCallback = null;
+
+        // Kontrol Musik Latar (Glue Song)
+        const bgMusic = document.getElementById('bg-music');
+        const bgmBtn = document.getElementById('bgm-btn');
+        let bgmStarted = false;
+
+        function toggleBGM() {
+            if (!bgMusic || !bgmBtn) return;
+            if (bgMusic.paused) {
+                bgMusic.volume = 0.4; // Volume lembut biar efek suara masak tetap kedengaran
+                bgMusic.play().then(() => {
+                    bgmBtn.innerText = '🎵';
+                    bgmStarted = true;
+                }).catch(() => {
+                    bgmBtn.innerText = '🔇';
+                });
+            } else {
+                bgMusic.pause();
+                bgmBtn.innerText = '🔇';
+            }
+        }
+
+        // Auto-play musik saat pertama kali layar disentuh/diklik
+        document.addEventListener('pointerdown', () => {
+            if (!bgmStarted && bgMusic && bgMusic.paused) {
+                bgMusic.volume = 0.4;
+                bgMusic.play().then(() => {
+                    if (bgmBtn) bgmBtn.innerText = '🎵';
+                    bgmStarted = true;
+                }).catch(() => {});
+            }
+        }, { once: true });
+
+        // Web Audio API untuk efek suara sintetis (tanpa file MP3)
+        let audioCtx = null;
+        function playSound(type) {
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                const now = audioCtx.currentTime;
+
+                if (type === 'chop') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.exponentialRampToValueAtTime(80, now + 0.08);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+                    osc.start(now);
+                    osc.stop(now + 0.08);
+                } else if (type === 'pop') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(420, now);
+                    osc.frequency.exponentialRampToValueAtTime(680, now + 0.09);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.09);
+                    osc.start(now);
+                    osc.stop(now + 0.09);
+                } else if (type === 'win') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.08);
+                    osc.frequency.setValueAtTime(783.99, now + 0.16);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                }
+            } catch (e) {
+                // Abaikan error audio jika browser memblokir autoplay
+            }
+        }
+
+        // Update dialog & animasi koki
+        function updateChef(text, mood = "happy") {
+            if (chefSpeech) chefSpeech.innerText = text;
+            if (!chefAvatar) return;
+            chefAvatar.classList.remove('chef-jump');
+            void chefAvatar.offsetWidth;
+            chefAvatar.classList.add('chef-jump');
+            const mouth = document.getElementById('chef-mouth');
+            if (mouth) {
+                if (mood === "excited") mouth.setAttribute('d', 'M45,76 Q55,89 65,76');
+                else if (mood === "focused") mouth.setAttribute('d', 'M49,80 Q55,77 61,80');
+                else mouth.setAttribute('d', 'M47,78 Q55,86 63,78');
+            }
+        }
+
+        // Update ekspresi kucing putih (happy / angry / normal) di dapur & pop-up
+        let catMoodTimer = null;
+        function setCatMood(mood = "normal") {
+            const targets = [
+                {
+                    cat: document.getElementById('cat-avatar'),
+                    eyesNormal: document.getElementById('cat-eyes-normal'),
+                    eyesHappy: document.getElementById('cat-eyes-happy'),
+                    browsAngry: document.getElementById('cat-brows-angry'),
+                    mouth: document.getElementById('cat-mouth')
+                },
+                {
+                    cat: document.getElementById('modal-cat-avatar'),
+                    eyesNormal: document.getElementById('mcat-eyes-normal'),
+                    eyesHappy: document.getElementById('mcat-eyes-happy'),
+                    browsAngry: document.getElementById('mcat-brows-angry'),
+                    mouth: document.getElementById('mcat-mouth')
+                }
+            ];
+
+            if (catMoodTimer) clearTimeout(catMoodTimer);
+
+            targets.forEach(({ cat, eyesNormal, eyesHappy, browsAngry, mouth }) => {
+                if (!cat || !eyesNormal || !eyesHappy || !browsAngry || !mouth) return;
+                cat.classList.remove('animate-shake', 'chef-jump');
+                void cat.offsetWidth;
+
+                if (mood === "happy") {
+                    eyesNormal.classList.add('hidden');
+                    eyesHappy.classList.remove('hidden');
+                    browsAngry.classList.add('hidden');
+                    mouth.setAttribute('d', 'M47,75 Q55,84 63,75');
+                    cat.classList.add('chef-jump');
+                } else if (mood === "angry") {
+                    eyesNormal.classList.remove('hidden');
+                    eyesHappy.classList.add('hidden');
+                    browsAngry.classList.remove('hidden');
+                    mouth.setAttribute('d', 'M49,80 Q55,74 61,80');
+                    cat.classList.add('animate-shake');
+                } else {
+                    eyesNormal.classList.remove('hidden');
+                    eyesHappy.classList.add('hidden');
+                    browsAngry.classList.add('hidden');
+                    mouth.setAttribute('d', 'M49,75 Q52,79 55,75 Q58,79 61,75');
+                }
+            });
+
+            if (mood !== "normal") {
+                catMoodTimer = setTimeout(() => setCatMood("normal"), 2200);
+            }
+        }
+
+        // Efek partikel percikan saat interaksi
+        function spawnParticles(container, x, y, color, count = 4) {
+            if (!container) return;
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle rounded-full';
+                const size = 6 + Math.random() * 6;
+                p.style.width = `${size}px`;
+                p.style.height = `${size}px`;
+                p.style.backgroundColor = color;
+                p.style.left = `${x}px`;
+                p.style.top = `${y}px`;
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 25 + Math.random() * 45;
+                p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+                p.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+                container.appendChild(p);
+                setTimeout(() => p.remove(), 550);
+            }
+        }
+
+        /* =====================================================================
+           INTRO TEBAK-TEBAKAN & START SCREEN
+           ===================================================================== */
+        function showStartScreen() {
+            stepIndicator.innerText = "!";
+            overallProgress.style.width = "0%";
+            updateChef("eits tunggu dulu! aku mau pastiin ini beneran pacarnya lika bukan?", "focused");
+            gameArea.innerHTML = `
+                <div class="bg-[#FFFDF9] border-[4px] border-[#334155] rounded-3xl p-5 w-full max-w-[330px] shadow-[6px_6px_0_#334155] text-center animate-pop">
+                    <span class="inline-block bg-[#FBCFE8] border-2 border-[#334155] text-[#334155] text-[11px] font-bold px-3 py-1 rounded-full mb-3">
+                        verifikasi diri
+                    </span>
+                    <h2 class="text-lg font-bold text-[#334155] mb-3 leading-snug">
+                        whooo are u? apakah kamu beneran pacarnya lika?
+                    </h2>
+                    <div class="bg-[#E0F2FE] border-2 border-[#334155] rounded-2xl p-2.5 mb-4 text-xs font-bold text-[#0284C7]">
+                        🎵 anywaysss, please klik tombol musik di pojok kanan atas &&& enjoy the music yaa!
+                    </div>
+                    <div class="space-y-2.5">
+                        <button onclick="showIntroGuess1()" class="btn-game w-full bg-[#FBCFE8] text-[#334155] font-bold py-3 px-4 rounded-2xl text-sm">
+                            ofkorsss aku pacarnya lika donkkk~ 🤍
+                        </button>
+                        <button onclick="wrongIntro(0, 'heh, u kalo bukan pacar lika gk boleh main!!!')" class="btn-game w-full bg-[#E0F2FE] text-[#334155] font-bold py-3 px-4 rounded-2xl text-sm">
+                            bukan sihh....
+                        </button>
+                    </div>
+                    <p id="intro-feedback" class="text-xs font-bold text-rose-500 mt-3 hidden"></p>
+                </div>
+            `;
+        }
+
+        window.showIntroGuess1 = function() {
+            stepIndicator.innerText = "?";
+            playSound('win');
+            setCatMood('happy');
+            confetti({ particleCount: 20, spread: 40, origin: { y: 0.65 } });
+            updateChef(`hellooo pacar sayangnya akuu! can u guess what we're gonna do?`, "happy");
+            gameArea.innerHTML = `
+                <div class="bg-[#FFFDF9] border-[4px] border-[#334155] rounded-3xl p-5 w-full max-w-[330px] shadow-[6px_6px_0_#334155] text-center animate-pop">
+                    <span class="inline-block bg-[#FBCFE8] border-2 border-[#334155] text-[#334155] text-[11px] font-bold px-3 py-1 rounded-full mb-3 uppercase">
+                        jawab woi #1
+                    </span>
+                    <h2 class="text-lg font-bold text-[#334155] mb-4 leading-snug">
+                        bisa ngeramal gk kita mw ngapain?
+                    </h2>
+                    <div class="space-y-2.5">
+                        <button onclick="wrongIntro(1, 'hey, masa iya buat kartunya disini.. coba lagi!')" class="btn-game w-full bg-[#E0F2FE] text-[#334155] font-bold py-3 px-4 rounded-2xl text-sm">
+                            A. buat kartu anggota perpustakaan 
+                        </button>
+                        <button onclick="showIntroGuess2()" class="btn-game w-full bg-[#FBCFE8] text-[#334155] font-bold py-3 px-4 rounded-2xl text-sm">
+                            B. masak nasgor bareng
+                        </button>
+                        <button onclick="wrongIntro(1, 'gak dong, ntar malah pusing!')" class="btn-game w-full bg-[#E0F2FE] text-[#334155] font-bold py-3 px-4 rounded-2xl text-sm">
+                            C. belajar uas buat besok
+                        </button>
+                    </div>
+                    <p id="intro-feedback" class="text-xs font-bold text-rose-500 mt-3 hidden"></p>
+                </div>
+            `;
+        };
+
+        window.wrongIntro = function(stage, msg) {
+            playSound('chop');
+            setCatMood('angry');
+            const fb = document.getElementById('intro-feedback');
+            if (fb) {
+                fb.innerText = msg;
+                fb.classList.remove('hidden');
+            }
+            updateChef(msg, "focused");
+        };
+
+        window.showIntroGuess2 = function() {
+            playSound('win');
+            setCatMood('happy');
+            confetti({ particleCount: 25, spread: 45, origin: { y: 0.65 } });
+            updateChef("pinterrr! skrg tebak lg what are we gonna cook?", "excited");
+            gameArea.innerHTML = `
+                <div class="bg-[#FFFDF9] border-[4px] border-[#334155] rounded-3xl p-5 w-full max-w-[330px] shadow-[6px_6px_0_#334155] text-center animate-pop">
+                    <span class="inline-block bg-[#BAE6FD] border-2 border-[#334155] text-[#334155] text-[11px] font-bold px-3 py-1 rounded-full mb-3 uppercase">
+                        jawab woi #2
+                    </span>
+                    <h2 class="text-lg font-bold text-[#334155] mb-4 leading-snug">
+                        what's the special menu?
+                    </h2>
+                    <div class="space-y-2.5">
+                        <button onclick="wrongIntro(2, 'eumm itu boleh sih kapan2, but not today!')" class="btn-game w-full bg-[#FBCFE8] text-[#334155] font-bold py-3 px-4 rounded-2xl text-sm">
+                            A. pastry, like choco brownies?
+                        </button>
+                        <button onclick="wrongIntro(2, 'kurang menantangg, itu kan hobi kamu')" class="btn-game w-full bg-[#E0F2FE] text-[#334155] font-bold py-3 px-4 rounded-2xl text-sm">
+                            B. indomie rebus pake telur
+                        </button>
+                        <button onclick="showKitchenReady()" class="btn-game w-full bg-[#FBCFE8] text-[#334155] font-bold py-3 px-4 rounded-2xl text-sm">
+                            C. nasi goreng
+                        </button>
+                    </div>
+                    <p id="intro-feedback" class="text-xs font-bold text-rose-500 mt-3 hidden"></p>
+                </div>
+            `;
+        };
+
+        window.showKitchenReady = function() {
+            stepIndicator.innerText = "0";
+            overallProgress.style.width = "0%";
+            playSound('win');
+            confetti({ particleCount: 45, spread: 60, origin: { y: 0.65 } });
+            updateChef(`yaaiiyy bener! ini akan jadi 1st time kamu dan aku masak bareng di awal 2027. im so excited sayanggg`, "excited");
+            gameArea.innerHTML = `
+                <div class="text-center animate-pop flex flex-col items-center justify-center h-full w-full">
+                    <!-- Ilustrasi Wajan Start -->
+                    <div class="w-40 h-40 mb-3 relative">
+                        <svg viewBox="0 0 160 160" class="w-full h-full drop-shadow-lg">
+                            <!-- Api -->
+                            <path class="flame" d="M60,128 Q80,95 100,128 Q80,145 60,128 Z" fill="#FF6B35"/>
+                            <!-- Wajan -->
+                            <rect x="108" y="88" width="44" height="12" rx="6" fill="#5D4037" stroke="#2D1E17" stroke-width="4" transform="rotate(-12 108 88)"/>
+                            <path d="M25,85 L125,85 C125,120 105,130 75,130 C45,130 25,120 25,85 Z" fill="#374151" stroke="#2D1E17" stroke-width="4"/>
+                            <ellipse cx="75" cy="85" rx="50" ry="16" fill="#4B5563" stroke="#2D1E17" stroke-width="4"/>
+                            <!-- Nasi goreng di wajan -->
+                            <ellipse cx="75" cy="83" rx="38" ry="11" fill="#FBBF24"/>
+                            <!-- Telur -->
+                            <ellipse cx="68" cy="80" rx="14" ry="7" fill="#FFFFFF"/>
+                            <circle cx="68" cy="79" r="4" fill="#F59E0B"/>
+                        </svg>
+                    </div>
+                    <h1 class="text-3xl font-bold text-[#334155] mb-1">nasgor 2027</h1>
+                    <p class="text-sm font-medium text-[#475569] mb-6">beresin 9 step masak, makan & cuci piring sambil jawab pertanyaan receh.</p>
+                    <button onclick="startStep0_Wash()" class="btn-game bg-[#F472B6] text-white font-bold text-xl px-10 py-3.5 rounded-2xl w-full max-w-[260px]">
+                        MULAI MASAK
+                    </button>
+                </div>
+            `;
+        };
+
+        /* =====================================================================
+           STEP 1 (BARU): CUCI BAHAN DULU BIAR BERSIH (NYALAIN KERAN)
+           ===================================================================== */
+        function startStep0_Wash() {
+            stepIndicator.innerText = "1/9";
+            overallProgress.style.width = "8%";
+            updateChef("nyalain kerannya dulu yaah sayang, terus bilas bahannya!", "focused");
+            let progress = 0;
+            let lastX = null;
+            let isWashing = false;
+            let faucetOn = false;
+
+            gameArea.innerHTML = `
+                <div class="w-full text-center mb-2">
+                    <span class="bg-white/90 border-2 border-[#2D1E17] text-[#2D1E17] text-xs font-bold px-3 py-1 rounded-full">
+                        <span id="s0-hint">nyalain keran dulu!</span> (<span id="s0-pct">0</span>%)
+                    </span>
+                </div>
+
+                <div id="wash-sink" class="relative w-full max-w-[300px] h-52 bg-[#E0F2FE] border-[4px] border-[#2D1E17] rounded-[2rem] shadow-[0_8px_0_#7DD3FC] flex items-center justify-center overflow-hidden touch-none cursor-grab active:cursor-grabbing">
+                    <!-- Keran Air (Klik untuk nyalain) -->
+                    <button id="faucet-btn" onclick="window.toggleFaucet()" class="absolute top-2 left-1/2 -translate-x-1/2 z-40 bg-white border-[3px] border-[#2D1E17] rounded-full px-3 py-1 text-xs font-bold text-[#0284C7] shadow-[0_3px_0_#2D1E17] active:translate-y-0.5 active:shadow-none">
+                        🚰 Nyalain Keran
+                    </button>
+                    <!-- Pancuran Air Mengalir (Awalnya tersembunyi) -->
+                    <div id="water-stream" class="hidden absolute top-10 left-1/2 -translate-x-1/2 w-16 h-40 bg-gradient-to-b from-[#38BDF8]/80 via-[#7DD3FC]/60 to-transparent pointer-events-none"></div>
+                    <!-- Bahan (Sosis & Bawang) yang kotor lalu kinclong -->
+                    <svg id="dirty-veggie" viewBox="0 0 180 100" class="w-44 h-24 mt-6 pointer-events-none transition-all duration-300" style="filter: brightness(0.75) sepia(0.35);">
+                        <ellipse cx="65" cy="55" rx="34" ry="26" fill="#E17055" stroke="#2D1E17" stroke-width="4"/>
+                        <circle cx="118" cy="52" r="24" fill="#F8FAFC" stroke="#2D1E17" stroke-width="4"/>
+                        <path d="M110,30 Q118,16 126,30" fill="#22C55E" stroke="#2D1E17" stroke-width="3"/>
+                    </svg>
+                    <!-- Tangan untuk bilas -->
+                    <div id="hand-wash" class="absolute w-14 h-14 rounded-full bg-white/80 border-2 border-[#38BDF8] pointer-events-none -translate-x-1/2 -translate-y-1/2 z-30 flex items-center justify-center text-2xl" style="left: 50%; top: 65%;">
+                        👐
+                    </div>
+                </div>
+
+                <div class="w-full max-w-[300px] h-4 bg-white border-[3px] border-[#2D1E17] rounded-full overflow-hidden mt-4">
+                    <div id="step0-bar" class="h-full bg-[#38BDF8] transition-all duration-100" style="width: 0%;"></div>
+                </div>
+            `;
+
+            const sink = document.getElementById('wash-sink');
+            const hand = document.getElementById('hand-wash');
+            const veg = document.getElementById('dirty-veggie');
+            const waterStream = document.getElementById('water-stream');
+            const faucetBtn = document.getElementById('faucet-btn');
+            const hint = document.getElementById('s0-hint');
+
+            window.toggleFaucet = function() {
+                if (faucetOn) return;
+                faucetOn = true;
+                playSound('pop');
+                waterStream.classList.remove('hidden');
+                faucetBtn.innerText = "💧 air ngalir";
+                faucetBtn.classList.add('bg-[#BAE6FD]');
+                hint.innerText = "bilas pakee tangan";
+                updateChef("sssip sayangkuu! gerak-gerakin tangannyaa buat bilas.", "happy");
+            };
+
+            function onWash(clientX, clientY) {
+                const rect = sink.getBoundingClientRect();
+                const x = Math.max(25, Math.min(rect.width - 25, clientX - rect.left));
+                const y = Math.max(25, Math.min(rect.height - 25, clientY - rect.top));
+                hand.style.left = `${x}px`;
+                hand.style.top = `${y}px`;
+
+                if (faucetOn && isWashing && lastX !== null && progress < 100) {
+                    if (Math.abs(x - lastX) > 6) {
+                        progress = Math.min(100, progress + 4.5);
+                        if (Math.random() < 0.3) playSound('pop');
+                        document.getElementById('s0-pct').innerText = Math.round(progress);
+                        document.getElementById('step0-bar').style.width = `${progress}%`;
+                        const b = 0.75 + (progress / 100) * 0.25;
+                        const s = 0.35 * (1 - progress / 100);
+                        veg.style.filter = `brightness(${b}) sepia(${s})`;
+                        spawnParticles(sink, x, y, '#FFFFFF', 2);
+
+                        if (progress >= 100) {
+                            isWashing = false;
+                            playSound('win');
+                            updateChef("nicee, lanjut iris bahan yukk.", "excited");
+                            confetti({ particleCount: 30, spread: 45, origin: { y: 0.7 } });
+                            setTimeout(startStep1, 600);
+                        }
+                    }
+                }
+                lastX = x;
+            }
+
+            sink.addEventListener('pointerdown', (e) => {
+                if (e.target.id === 'faucet-btn') return;
+                isWashing = true;
+                sink.setPointerCapture(e.pointerId);
+                onWash(e.clientX, e.clientY);
+            });
+            sink.addEventListener('pointermove', (e) => onWash(e.clientX, e.clientY));
+            sink.addEventListener('pointerup', () => { isWashing = false; lastX = null; });
+        }
+
+        /* =====================================================================
+           STEP 2: IRIS BAHAN DI TALENAN KAYU (SWIPE NAIK-TURUN)
+           ===================================================================== */
+        function startStep1() {
+            stepIndicator.innerText = "2/9";
+            overallProgress.style.width = "18%";
+            updateChef("geser pisau naik-turun di talenan buat ngiris!", "focused");
+            let progress = 0;
+            let lastY = null;
+            let isDragging = false;
+
+            gameArea.innerHTML = `
+                <div class="w-full text-center mb-2">
+                    <span class="bg-white/90 border-2 border-[#2D1E17] text-[#2D1E17] text-xs font-bold px-3 py-1 rounded-full">
+                        geser pisau naik-turun (<span id="s1-pct">0</span>%)
+                    </span>
+                </div>
+
+                <!-- Talenan Kayu SVG + Interaksi -->
+                <div id="chopping-board" class="relative w-full max-w-[300px] h-56 bg-[#F3C892] border-[4px] border-[#2D1E17] rounded-[2rem] shadow-[0_8px_0_#A66E38] flex items-center justify-center overflow-hidden touch-none cursor-grab active:cursor-grabbing">
+                    <!-- Garis Serat Kayu -->
+                    <div class="absolute inset-0 opacity-20 pointer-events-none" style="background: repeating-linear-gradient(90deg, transparent, transparent 28px, #8D5524 28px, #8D5524 31px);"></div>
+                    <!-- Lubang Talenan -->
+                    <div class="absolute top-3 left-1/2 -translate-x-1/2 w-12 h-3 bg-[#D99B58] border-2 border-[#2D1E17] rounded-full pointer-events-none"></div>
+
+                    <!-- Bahan SVG: Sosis & Bawang -->
+                    <svg id="veggie-svg" viewBox="0 0 200 100" class="w-48 h-24 pointer-events-none transition-transform duration-100">
+                        <rect x="30" y="30" width="140" height="40" rx="20" fill="#E17055" stroke="#2D1E17" stroke-width="4"/>
+                        <!-- Garis Irisan yang muncul bertahap -->
+                        <g id="slice-lines" stroke="#2D1E17" stroke-width="3" opacity="0">
+                            <line x1="65" y1="30" x2="65" y2="70"/>
+                            <line x1="95" y1="30" x2="95" y2="70"/>
+                            <line x1="125" y1="30" x2="125" y2="70"/>
+                        </g>
+                    </svg>
+
+                    <!-- Pisau SVG Interaktif -->
+                    <div id="knife-tool" class="absolute pointer-events-none w-24 h-24 z-30 -translate-x-1/2 -translate-y-1/2" style="left: 50%; top: 30%;">
+                        <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md">
+                            <rect x="52" y="15" width="32" height="14" rx="5" fill="#4B5563" stroke="#2D1E17" stroke-width="3" transform="rotate(35 52 15)"/>
+                            <path d="M18,52 L58,28 L68,44 L30,72 C22,68 18,60 18,52 Z" fill="#E5E7EB" stroke="#2D1E17" stroke-width="3"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="w-full max-w-[300px] h-4 bg-white border-[3px] border-[#2D1E17] rounded-full overflow-hidden mt-4">
+                    <div id="step1-bar" class="h-full bg-[#FF6B6B] transition-all duration-100" style="width: 0%;"></div>
+                </div>
+            `;
+
+            const board = document.getElementById('chopping-board');
+            const knife = document.getElementById('knife-tool');
+            const veggie = document.getElementById('veggie-svg');
+            const sliceLines = document.getElementById('slice-lines');
+
+            function onMove(clientX, clientY) {
+                const rect = board.getBoundingClientRect();
+                const x = Math.max(25, Math.min(rect.width - 25, clientX - rect.left));
+                const y = Math.max(25, Math.min(rect.height - 25, clientY - rect.top));
+                knife.style.left = `${x}px`;
+                knife.style.top = `${y}px`;
+
+                if (isDragging && lastY !== null && progress < 100) {
+                    if (Math.abs(y - lastY) > 7) {
+                        progress = Math.min(100, progress + 4);
+                        playSound('chop');
+                        document.getElementById('s1-pct').innerText = Math.round(progress);
+                        document.getElementById('step1-bar').style.width = `${progress}%`;
+                        sliceLines.setAttribute('opacity', progress / 100);
+                        veggie.style.transform = `scale(${1 + Math.random()*0.04})`;
+                        spawnParticles(board, x, y, '#FDCB6E', 2);
+
+                        if (progress >= 100) {
+                            isDragging = false;
+                            playSound('win');
+                            updateChef("mantap sayanggg! lanjut kocok telur yaaa.", "excited");
+                            confetti({ particleCount: 35, spread: 50, origin: { y: 0.7 } });
+                            setTimeout(() => openQuestion(0, startStep2_Whisk), 650);
+                        }
+                    }
+                }
+                lastY = y;
+            }
+
+            board.addEventListener('pointerdown', (e) => { isDragging = true; board.setPointerCapture(e.pointerId); onMove(e.clientX, e.clientY); });
+            board.addEventListener('pointermove', (e) => onMove(e.clientX, e.clientY));
+            board.addEventListener('pointerup', () => { isDragging = false; lastY = null; });
+        }
+
+        /* =====================================================================
+           STEP 3: KOCOK TELUR DI MANGKUK (SWIPE KIRI-KANAN)
+           ===================================================================== */
+        function startStep2_Whisk() {
+            stepIndicator.innerText = "3/9";
+            overallProgress.style.width = "28%";
+            updateChef("geser kanan-kiri buat ngocok telur sampai rata!", "focused");
+            let progress = 0;
+            let lastX = null;
+            let isWhisking = false;
+
+            gameArea.innerHTML = `
+                <div class="w-full text-center mb-2">
+                    <span class="bg-white/90 border-2 border-[#2D1E17] text-[#2D1E17] text-xs font-bold px-3 py-1 rounded-full">
+                        kocok telur (<span id="s2w-pct">0</span>%)
+                    </span>
+                </div>
+
+                <div id="whisk-bowl" class="relative w-52 h-52 rounded-full bg-[#E0F2FE] border-[6px] border-[#2D1E17] shadow-[0_8px_0_#93C5FD] flex items-center justify-center touch-none cursor-grab active:cursor-grabbing overflow-hidden">
+                    <!-- Cairan Telur -->
+                    <div id="egg-liquid" class="w-40 h-40 rounded-full bg-[#FEF08A] border-4 border-[#FACC15] flex items-center justify-center transition-colors duration-300 relative pointer-events-none">
+                        <div id="egg-yolk" class="w-12 h-12 rounded-full bg-[#F59E0B] border-2 border-[#D97706] transition-all duration-300"></div>
+                    </div>
+                    <!-- Garpu / Whisk SVG -->
+                    <div id="whisk-tool" class="absolute w-16 h-24 pointer-events-none -translate-x-1/2 -translate-y-1/2 z-30" style="left: 50%; top: 45%;">
+                        <svg viewBox="0 0 60 100" class="w-full h-full drop-shadow-md">
+                            <rect x="26" y="5" width="8" height="40" rx="4" fill="#FF6B6B" stroke="#2D1E17" stroke-width="3"/>
+                            <path d="M18,45 L42,45 L38,90 C34,95 26,95 22,90 Z" fill="none" stroke="#2D1E17" stroke-width="3"/>
+                            <line x1="30" y1="45" x2="30" y2="92" stroke="#2D1E17" stroke-width="2.5"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="w-full max-w-[280px] h-4 bg-white border-[3px] border-[#2D1E17] rounded-full overflow-hidden mt-4">
+                    <div id="step2w-bar" class="h-full bg-[#FACC15] transition-all duration-100" style="width: 0%;"></div>
+                </div>
+            `;
+
+            const bowl = document.getElementById('whisk-bowl');
+            const whisk = document.getElementById('whisk-tool');
+            const yolk = document.getElementById('egg-yolk');
+            const liquid = document.getElementById('egg-liquid');
+
+            function onWhisk(clientX, clientY) {
+                const rect = bowl.getBoundingClientRect();
+                const x = Math.max(30, Math.min(rect.width - 30, clientX - rect.left));
+                const y = Math.max(30, Math.min(rect.height - 30, clientY - rect.top));
+                whisk.style.left = `${x}px`;
+                whisk.style.top = `${y}px`;
+
+                if (isWhisking && lastX !== null && progress < 100) {
+                    if (Math.abs(x - lastX) > 6) {
+                        progress = Math.min(100, progress + 3.5);
+                        if (Math.random() < 0.35) playSound('pop');
+                        document.getElementById('s2w-pct').innerText = Math.round(progress);
+                        document.getElementById('step2w-bar').style.width = `${progress}%`;
+                        // Efek kuning telur menyatu & cairan menguning cerah
+                        yolk.style.transform = `scale(${Math.max(0.2, 1 - progress/100)})`;
+                        yolk.style.opacity = Math.max(0, 1 - progress/85);
+                        if (progress > 40) liquid.style.backgroundColor = '#FDE047';
+                        spawnParticles(bowl, x, y, '#FFFFFF', 2);
+
+                        if (progress >= 100) {
+                            isWhisking = false;
+                            playSound('win');
+                            updateChef("cakep bgtt babyy! lanjut ke wajan ya.", "excited");
+                            confetti({ particleCount: 30, spread: 45, origin: { y: 0.7 } });
+                            setTimeout(startStep3_Drop, 600);
+                        }
+                    }
+                }
+                lastX = x;
+            }
+
+            bowl.addEventListener('pointerdown', (e) => { isWhisking = true; bowl.setPointerCapture(e.pointerId); onWhisk(e.clientX, e.clientY); });
+            bowl.addEventListener('pointermove', (e) => onWhisk(e.clientX, e.clientY));
+            bowl.addEventListener('pointerup', () => { isWhisking = false; lastX = null; });
+        }
+
+        /* =====================================================================
+           STEP 4: MASUKIN BAHAN KE WAJAN PANAS
+           ===================================================================== */
+        function startStep3_Drop() {
+            stepIndicator.innerText = "4/9";
+            overallProgress.style.width = "40%";
+            updateChef("wajannya wes panassss! tap semua bahan2nyaa yaa.", "happy");
+            let added = 0;
+
+            const items = [
+                { id: 'b0', label: 'minyak', color: '#FDE047' },
+                { id: 'b1', label: 'bawang', color: '#E2E8F0' },
+                { id: 'b2', label: 'telur', color: '#FEF08A' },
+                { id: 'b3', label: 'sosis', color: '#FB7185' },
+                { id: 'b4', label: 'nasi', color: '#FFFFFF' },
+                { id: 'b5', label: 'kecap', color: '#78350F' }
+            ];
+
+            gameArea.innerHTML = `
+                <div class="relative w-40 h-40 mb-3 flex items-center justify-center">
+                    <!-- Uap Panas -->
+                    <div class="steam absolute -top-2 left-10 w-6 h-6 bg-white/70 rounded-full blur-[2px]"></div>
+                    <div class="steam absolute -top-4 right-10 w-8 h-8 bg-white/60 rounded-full blur-[2px]" style="animation-delay:0.6s"></div>
+                    <!-- Wajan SVG -->
+                    <svg id="pan-svg" viewBox="0 0 180 160" class="w-full h-full">
+                        <path class="flame" d="M60,142 Q90,105 120,142 Z" fill="#FF6B35"/>
+                        <rect x="130" y="72" width="46" height="12" rx="6" fill="#5D4037" stroke="#2D1E17" stroke-width="4" transform="rotate(-12 130 72)"/>
+                        <circle cx="85" cy="80" r="56" fill="#374151" stroke="#2D1E17" stroke-width="5"/>
+                        <circle cx="85" cy="80" r="46" fill="#1F2937"/>
+                        <circle id="pan-fill" cx="85" cy="80" r="0" fill="#FBBF24" class="transition-all duration-300"/>
+                    </svg>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 w-full max-w-[320px]">
+                    ${items.map(item => `
+                        <button id="${item.id}" onclick="window.dropItem('${item.id}', '${item.color}')" class="btn-game bg-white py-2.5 px-1 rounded-xl text-xs font-bold text-[#2D1E17] flex items-center justify-center gap-1.5">
+                            <span class="w-3.5 h-3.5 rounded-full border-2 border-[#2D1E17]" style="background:${item.color}"></span>
+                            ${item.label}
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+
+            window.dropItem = function(id, color) {
+                const btn = document.getElementById(id);
+                if (btn.disabled) return;
+                playSound('pop');
+                btn.disabled = true;
+                btn.classList.add('opacity-40', 'translate-y-1');
+                added++;
+                const panFill = document.getElementById('pan-fill');
+                panFill.setAttribute('r', added * 7);
+                const panSvg = document.getElementById('pan-svg');
+                panSvg.classList.remove('animate-shake');
+                void panSvg.offsetWidth;
+                panSvg.classList.add('animate-shake');
+                spawnParticles(gameArea, gameArea.clientWidth/2, 85, color, 6);
+
+                if (added >= 6) {
+                    playSound('win');
+                    updateChef("mantap bgtt! sayangku hebatt, harumnya udah mulai kecium.", "excited");
+                    confetti({ particleCount: 30, spread: 45, origin: { y: 0.7 } });
+                    setTimeout(() => openQuestion(1, startStep4_Stir), 650);
+                }
+            };
+        }
+
+        /* =====================================================================
+           STEP 5: ADUK MELINGKAR + TIMER ANTI GOSONG
+           ===================================================================== */
+        function startStep4_Stir() {
+            stepIndicator.innerText = "5/9";
+            overallProgress.style.width = "52%";
+            updateChef("aduk cepet! jangan sampai gosong ya!", "focused");
+            let progress = 0;
+            let timeLeft = 18; // Detik sebelum gosong
+            let lastAngle = null;
+            let isStirring = false;
+            let timerEnded = false;
+
+            gameArea.innerHTML = `
+                <div class="w-full flex items-center justify-between max-w-[280px] mb-2">
+                    <span class="bg-white/90 border-2 border-[#2D1E17] text-[#2D1E17] text-xs font-bold px-3 py-1 rounded-full">
+                        aduk (<span id="s3-pct">0</span>%)
+                    </span>
+                    <span id="burn-timer" class="bg-[#FF6B6B] border-2 border-[#2D1E17] text-white text-xs font-bold px-3 py-1 rounded-full">
+                        🔥 <span id="s3-time">${timeLeft}</span>d
+                    </span>
+                </div>
+
+                <div id="stir-zone" class="relative w-52 h-52 rounded-full bg-[#374151] border-[6px] border-[#2D1E17] shadow-[0_8px_0_#1F2937] flex items-center justify-center touch-none cursor-grab active:cursor-grabbing">
+                    <!-- Ring panduan putaran -->
+                    <div class="absolute inset-4 rounded-full border-2 border-dashed border-yellow-300/60 pointer-events-none"></div>
+                    <!-- Nasi berputar -->
+                    <div id="rice-mix" class="w-32 h-32 rounded-full bg-[#FBBF24] border-4 border-[#D97706] flex items-center justify-center pointer-events-none transition-colors duration-300">
+                        <div class="w-4 h-4 rounded-full bg-[#EF4444] -mt-10 mr-3"></div>
+                        <div class="w-4 h-4 rounded-full bg-[#10B981] mt-8 ml-2"></div>
+                        <div class="w-3.5 h-3.5 rounded-full bg-[#FFFFFF] -mt-1 ml-7"></div>
+                    </div>
+                    <!-- Spatula SVG -->
+                    <div id="spatula-tool" class="absolute w-16 h-16 pointer-events-none -translate-x-1/2 -translate-y-1/2 z-30" style="left: 50%; top: 20%;">
+                        <svg viewBox="0 0 80 80" class="w-full h-full drop-shadow-md">
+                            <rect x="36" y="34" width="8" height="38" rx="4" fill="#A66E38" stroke="#2D1E17" stroke-width="3"/>
+                            <path d="M24,10 L56,10 L50,36 L30,36 Z" fill="#D1D5DB" stroke="#2D1E17" stroke-width="3"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="w-full max-w-[280px] h-4 bg-white border-[3px] border-[#2D1E17] rounded-full overflow-hidden mt-3">
+                    <div id="step3-bar" class="h-full bg-[#F59E0B] transition-all duration-100" style="width: 0%;"></div>
+                </div>
+            `;
+
+            const zone = document.getElementById('stir-zone');
+            const spatula = document.getElementById('spatula-tool');
+            const rice = document.getElementById('rice-mix');
+            const timeEl = document.getElementById('s3-time');
+
+            // Timer Anti Gosong
+            const stirInterval = setInterval(() => {
+                if (timerEnded) return;
+                timeLeft--;
+                if (timeEl) timeEl.innerText = timeLeft;
+
+                if (timeLeft <= 5 && timeLeft > 0) {
+                    updateChef("waduh hampir gosong! puter lebih cepet!", "focused");
+                    rice.style.backgroundColor = '#B45309'; // Warna agak kecokelatan
+                }
+
+                if (timeLeft <= 0) {
+                    timerEnded = true;
+                    clearInterval(stirInterval);
+                    playSound('chop');
+                    rice.style.backgroundColor = '#3B2F2F'; // Gosong
+                    updateChef("yah gosong dikit! ayo ulang aduknya biar enak.", "focused");
+                    setTimeout(() => startStep4_Stir(), 1500);
+                }
+            }, 1000);
+
+            function onStir(clientX, clientY) {
+                if (timerEnded) return;
+                const rect = zone.getBoundingClientRect();
+                const cx = rect.width / 2;
+                const cy = rect.height / 2;
+                const dx = (clientX - rect.left) - cx;
+                const dy = (clientY - rect.top) - cy;
+                const dist = Math.min(cx - 22, Math.hypot(dx, dy));
+                const angle = Math.atan2(dy, dx);
+
+                spatula.style.left = `${cx + Math.cos(angle) * dist}px`;
+                spatula.style.top = `${cy + Math.sin(angle) * dist}px`;
+
+                if (isStirring && lastAngle !== null && progress < 100) {
+                    let delta = Math.abs(angle - lastAngle);
+                    if (delta > Math.PI) delta = 2 * Math.PI - delta;
+                    if (delta > 0.05 && delta < 1.2) {
+                        progress = Math.min(100, progress + delta * 10);
+                        if (Math.random() < 0.15) playSound('chop');
+                        document.getElementById('s3-pct').innerText = Math.round(progress);
+                        document.getElementById('step3-bar').style.width = `${progress}%`;
+                        rice.style.transform = `rotate(${angle * 57}deg)`;
+                        if (Math.random() < 0.15) spawnParticles(zone, cx + Math.cos(angle)*dist, cy + Math.sin(angle)*dist, '#FDE047', 2);
+
+                        if (progress >= 100) {
+                            timerEnded = true;
+                            clearInterval(stirInterval);
+                            isStirring = false;
+                            playSound('win');
+                            updateChef("matang sempurna & nggak gosong! lanjut bumbui.", "excited");
+                            confetti({ particleCount: 35, spread: 50, origin: { y: 0.7 } });
+                            setTimeout(() => openQuestion(2, startStep5_Season), 650);
+                        }
+                    }
+                }
+                lastAngle = angle;
+            }
+
+            zone.addEventListener('pointerdown', (e) => { isStirring = true; zone.setPointerCapture(e.pointerId); onStir(e.clientX, e.clientY); });
+            zone.addEventListener('pointermove', (e) => onStir(e.clientX, e.clientY));
+            zone.addEventListener('pointerup', () => { isStirring = false; lastAngle = null; });
+        }
+
+        /* =====================================================================
+           STEP 6: BUMBUI & TABUR GARAM/LADA/KECAP
+           ===================================================================== */
+        function startStep5_Season() {
+            stepIndicator.innerText = "6/9";
+            overallProgress.style.width = "65%";
+            updateChef("tap botol bumbu berkali-kali buat taburin rasa!", "happy");
+            let taps = 0;
+            const target = 8;
+
+            gameArea.innerHTML = `
+                <div class="w-full text-center mb-2">
+                    <span class="bg-white/90 border-2 border-[#2D1E17] text-[#2D1E17] text-xs font-bold px-3 py-1 rounded-full">
+                        tap tabur bumbu (<span id="s5-count">0</span>/${target})
+                    </span>
+                </div>
+
+                <div id="season-area" class="relative w-full max-w-[300px] h-48 flex flex-col items-center justify-end pb-2">
+                    <!-- Botol Bumbu SVG -->
+                    <button id="shaker-btn" onclick="window.shakeSeasoning()" class="animate-bounce-soft active:scale-95 transition-transform focus:outline-none z-20 mb-3">
+                        <svg viewBox="0 0 80 100" class="w-20 h-24 drop-shadow-md">
+                            <rect x="24" y="10" width="32" height="16" rx="4" fill="#9CA3AF" stroke="#2D1E17" stroke-width="4"/>
+                            <path d="M18,26 L62,26 L68,85 C68,90 64,92 58,92 L22,92 C16,92 12,90 12,85 Z" fill="#FFFFFF" stroke="#2D1E17" stroke-width="4"/>
+                            <rect x="15" y="45" width="50" height="22" fill="#FF6B6B" stroke="#2D1E17" stroke-width="2"/>
+                            <text x="40" y="60" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle">bumbu</text>
+                        </svg>
+                    </button>
+                    <!-- Mangkuk Nasgor Bawah -->
+                    <div class="w-44 h-14 rounded-t-full bg-[#FBBF24] border-[4px] border-[#2D1E17] shadow-[0_4px_0_#D97706]"></div>
+                </div>
+
+                <div class="w-full max-w-[280px] h-4 bg-white border-[3px] border-[#2D1E17] rounded-full overflow-hidden mt-3">
+                    <div id="step5-bar" class="h-full bg-[#EC4899] transition-all duration-150" style="width: 0%;"></div>
+                </div>
+            `;
+
+            window.shakeSeasoning = function() {
+                if (taps >= target) return;
+                playSound('chop');
+                taps++;
+                document.getElementById('s5-count').innerText = taps;
+                document.getElementById('step5-bar').style.width = `${(taps/target)*100}%`;
+                const btn = document.getElementById('shaker-btn');
+                btn.classList.remove('animate-shake');
+                void btn.offsetWidth;
+                btn.classList.add('animate-shake');
+                spawnParticles(document.getElementById('season-area'), 150, 95, taps % 2 === 0 ? '#FFFFFF' : '#FDE047', 6);
+
+                if (taps >= target) {
+                    playSound('win');
+                    updateChef("gurih & pas banget! tinggal plating terakhir.", "excited");
+                    confetti({ particleCount: 30, spread: 45, origin: { y: 0.7 } });
+                    setTimeout(startStep6_Plate, 650);
+                }
+            };
+        }
+
+        /* =====================================================================
+           STEP 7: PLATING
+           ===================================================================== */
+        function startStep6_Plate() {
+            stepIndicator.innerText = "7/9";
+            overallProgress.style.width = "76%";
+            updateChef("tinggal plating nih, tambahin 3 topping!", "happy");
+            let count = 0;
+
+            gameArea.innerHTML = `
+                <div id="plate-area" class="w-48 h-48 rounded-full bg-white border-[5px] border-[#2D1E17] shadow-[0_6px_0_#CBD5E1] flex items-center justify-center relative mb-4">
+                    <div class="w-32 h-32 rounded-full bg-[#FBBF24] border-4 border-[#D97706]"></div>
+                    <!-- Topping SVG Muncul -->
+                    <div id="top-egg" class="hidden absolute top-10 left-12 w-16 h-12 bg-white border-[3px] border-[#2D1E17] rounded-full flex items-center justify-center">
+                        <div class="w-6 h-6 rounded-full bg-[#F59E0B] border-2 border-[#2D1E17]"></div>
+                    </div>
+                    <!-- Kerupuk SVG -->
+                    <svg id="top-kerupuk" viewBox="0 0 60 60" class="hidden absolute bottom-8 right-8 w-14 h-14 drop-shadow-sm">
+                        <path d="M10,30 Q15,10 30,15 Q45,5 50,25 Q58,40 40,48 Q25,58 15,45 Q2,40 10,30 Z" fill="#FEF3C7" stroke="#2D1E17" stroke-width="3.5" stroke-linejoin="round"/>
+                        <path d="M20,28 Q30,22 38,32 Q32,42 22,38 Z" fill="#FDE68A" opacity="0.8"/>
+                    </svg>
+                    <div id="top-love" class="hidden absolute top-8 right-10 text-3xl font-bold text-[#FF6B6B]">♥</div>
+                </div>
+
+                <div class="flex gap-2 w-full max-w-[300px]">
+                    <button id="t-btn-1" onclick="window.putTopping('t-btn-1','top-egg')" class="btn-game flex-1 bg-[#FFE066] py-2.5 rounded-xl text-xs font-bold text-[#2D1E17]">telur</button>
+                    <button id="t-btn-2" onclick="window.putTopping('t-btn-2','top-kerupuk')" class="btn-game flex-1 bg-[#FEF3C7] py-2.5 rounded-xl text-xs font-bold text-[#2D1E17]">kerupuk</button>
+                    <button id="t-btn-3" onclick="window.putTopping('t-btn-3','top-love')" class="btn-game flex-1 bg-[#FECACA] py-2.5 rounded-xl text-xs font-bold text-[#2D1E17]">cinta</button>
+                </div>
+            `;
+
+            window.putTopping = function(btnId, elId) {
+                const btn = document.getElementById(btnId);
+                if (btn.disabled) return;
+                playSound('pop');
+                btn.disabled = true;
+                btn.classList.add('opacity-40');
+                document.getElementById(elId).classList.remove('hidden');
+                count++;
+                spawnParticles(document.getElementById('plate-area'), 90, 90, '#FF6B6B', 5);
+                if (count >= 3) {
+                    playSound('win');
+                    updateChef("keren! satu pertanyaan terakhir sebelum makan.", "excited");
+                    setTimeout(() => openQuestion(3, startStep7_Eat), 650);
+                }
+            };
+        }
+
+        /* =====================================================================
+           STEP 8: SUAPIN & MAKAN NASGORNYA!
+           ===================================================================== */
+        function startStep7_Eat() {
+            stepIndicator.innerText = "8/9";
+            overallProgress.style.width = "88%";
+            updateChef("saatnya makan! tap piringnya buat nyuapin aku.", "happy");
+            let bites = 0;
+            const totalBites = 5;
+
+            gameArea.innerHTML = `
+                <div class="w-full text-center mb-2">
+                    <span class="bg-white/90 border-2 border-[#2D1E17] text-[#2D1E17] text-xs font-bold px-3 py-1 rounded-full">
+                        suapan ke-<span id="bite-count">0</span>/${totalBites}
+                    </span>
+                </div>
+
+                <button id="eat-plate" onclick="window.takeBite()" class="w-48 h-48 rounded-full bg-white border-[5px] border-[#2D1E17] shadow-[0_6px_0_#CBD5E1] flex items-center justify-center relative active:scale-95 transition-transform focus:outline-none">
+                    <!-- Porsi Nasgor yang mengecil tiap suapan -->
+                    <div id="food-portion" class="w-36 h-36 rounded-full bg-[#FBBF24] border-4 border-[#D97706] flex items-center justify-center transition-all duration-300">
+                        <div class="w-12 h-9 bg-white border-2 border-[#2D1E17] rounded-full flex items-center justify-center">
+                            <div class="w-4 h-4 rounded-full bg-[#F59E0B]"></div>
+                        </div>
+                    </div>
+                </button>
+                <p class="text-xs font-bold text-[#5D4037] mt-4">tap piringnya sampai habis!</p>
+            `;
+
+            window.takeBite = function() {
+                if (bites >= totalBites) return;
+                playSound('pop');
+                bites++;
+                document.getElementById('bite-count').innerText = bites;
+                const food = document.getElementById('food-portion');
+                const scale = Math.max(0, 1 - (bites / totalBites));
+                food.style.transform = `scale(${scale})`;
+                food.style.opacity = scale;
+
+                const msgs = ["nom nom, enak kannn!", "kamu hebat nieeeh masaknya anjay lukh!", "yumm mau lagii dong!", "dikit lagi abis woaaaah!", "kenyang en happy bgt!"];
+                updateChef(msgs[bites - 1], "excited");
+                spawnParticles(gameArea, gameArea.clientWidth / 2, gameArea.clientHeight / 2 - 20, '#FBBF24', 6);
+
+                if (bites >= totalBites) {
+                    playSound('win');
+                    confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
+                    setTimeout(startStep9_WashDishes, 750);
+                }
+            };
+        }
+
+        /* =====================================================================
+           STEP 9 (BARU): CUCI PIRING BEKAS MAKAN!
+           ===================================================================== */
+        function startStep9_WashDishes() {
+            stepIndicator.innerText = "9/9";
+            overallProgress.style.width = "95%";
+            updateChef("abis makan jangan lupa cuci piring ya cheffff!", "happy");
+            let progress = 0;
+            let lastX = null;
+            let isScrubbing = false;
+
+            gameArea.innerHTML = `
+                <div class="w-full text-center mb-2">
+                    <span class="bg-white/90 border-2 border-[#2D1E17] text-[#2D1E17] text-xs font-bold px-3 py-1 rounded-full">
+                        gosok piring (<span id="s9-pct">0</span>%)
+                    </span>
+                </div>
+
+                <div id="dish-area" class="relative w-48 h-48 rounded-full bg-white border-[5px] border-[#2D1E17] shadow-[0_6px_0_#CBD5E1] flex items-center justify-center touch-none cursor-grab active:cursor-grabbing overflow-hidden">
+                    <!-- Noda Bekas Nasgor -->
+                    <div id="dish-stain" class="absolute inset-4 rounded-full bg-[#FBBF24] opacity-70 pointer-events-none transition-opacity duration-200 blur-[2px]"></div>
+                    <!-- Spons Cuci Piring -->
+                    <div id="sponge-tool" class="absolute w-16 h-12 rounded-xl bg-[#FDE047] border-[3px] border-[#2D1E17] shadow-md pointer-events-none -translate-x-1/2 -translate-y-1/2 z-30 flex items-center justify-center" style="left: 50%; top: 50%;">
+                        <div class="w-full h-3 bg-[#22C55E] absolute bottom-0 rounded-b-lg"></div>
+                    </div>
+                </div>
+
+                <div class="w-full max-w-[280px] h-4 bg-white border-[3px] border-[#2D1E17] rounded-full overflow-hidden mt-4">
+                    <div id="step9-bar" class="h-full bg-[#38BDF8] transition-all duration-100" style="width: 0%;"></div>
+                </div>
+            `;
+
+            const dish = document.getElementById('dish-area');
+            const sponge = document.getElementById('sponge-tool');
+            const stain = document.getElementById('dish-stain');
+
+            function onScrub(clientX, clientY) {
+                const rect = dish.getBoundingClientRect();
+                const x = Math.max(25, Math.min(rect.width - 25, clientX - rect.left));
+                const y = Math.max(25, Math.min(rect.height - 25, clientY - rect.top));
+                sponge.style.left = `${x}px`;
+                sponge.style.top = `${y}px`;
+
+                if (isScrubbing && lastX !== null && progress < 100) {
+                    if (Math.abs(x - lastX) > 6) {
+                        progress = Math.min(100, progress + 4);
+                        if (Math.random() < 0.35) playSound('pop');
+                        document.getElementById('s9-pct').innerText = Math.round(progress);
+                        document.getElementById('step9-bar').style.width = `${progress}%`;
+                        stain.style.opacity = Math.max(0, 0.7 * (1 - progress / 100));
+                        spawnParticles(dish, x, y, '#E0F2FE', 3);
+
+                        if (progress >= 100) {
+                            isScrubbing = false;
+                            playSound('win');
+                            updateChef("piringnya kinclong! calon suami idamannn.", "excited");
+                            confetti({ particleCount: 45, spread: 60, origin: { y: 0.7 } });
+                            setTimeout(showEnding, 700);
+                        }
+                    }
+                }
+                lastX = x;
+            }
+
+            dish.addEventListener('pointerdown', (e) => { isScrubbing = true; dish.setPointerCapture(e.pointerId); onScrub(e.clientX, e.clientY); });
+            dish.addEventListener('pointermove', (e) => onScrub(e.clientX, e.clientY));
+            dish.addEventListener('pointerup', () => { isScrubbing = false; lastX = null; });
+        }
+
+        /* =====================================================================
+           MODAL PERTANYAAN
+           ===================================================================== */
+        function openQuestion(qIdx, onComplete) {
+            currentCallback = onComplete;
+            const q = gameConfig.questions[qIdx];
+            document.getElementById('q-text').innerText = q.question;
+            const feedback = document.getElementById('q-feedback');
+            feedback.classList.add('hidden');
+
+            const body = document.getElementById('q-body');
+            if (q.type === "quiz") {
+                body.innerHTML = q.options.map((opt, i) => `
+                    <button onclick="answerQuiz(${qIdx}, ${i})" class="btn-game w-full text-left bg-[#FFF8E7] hover:bg-[#FFE066] text-[#2D1E17] font-bold p-3 rounded-2xl mb-2.5 text-sm">
+                        ${['A','B','C'][i]}. ${opt.text}
+                    </button>
+                `).join('');
+            } else {
+                body.innerHTML = `
+                    <textarea id="essay-input" rows="3" placeholder="${q.placeholder}" class="w-full p-3 rounded-2xl border-[3px] border-[#2D1E17] bg-white text-[#2D1E17] text-sm mb-3 resize-none focus:outline-none"></textarea>
+                    <button onclick="answerEssay(${qIdx})" class="btn-game w-full bg-[#FF6B6B] text-white font-bold py-3 rounded-2xl">
+                        Lanjut Masak
+                    </button>
+                `;
+            }
+
+            const modal = document.getElementById('question-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function answerQuiz(qIdx, optIdx) {
+            const q = gameConfig.questions[qIdx];
+            const opt = q.options[optIdx];
+            const feedback = document.getElementById('q-feedback');
+            feedback.classList.remove('hidden');
+            if (opt.correct) {
+                playSound('win');
+                setCatMood('happy');
+                feedback.className = "text-sm font-bold mt-2 text-green-600";
+                feedback.innerText = opt.feedback;
+                confetti({ particleCount: 30, spread: 45, origin: { y: 0.6 } });
+                setTimeout(() => showMyReply(q.balasanKamu), 850);
+            } else {
+                playSound('chop');
+                setCatMood('angry');
+                feedback.className = "text-sm font-bold mt-2 text-rose-500";
+                feedback.innerText = opt.feedback;
+            }
+        }
+
+        function answerEssay(qIdx) {
+            const q = gameConfig.questions[qIdx];
+            const val = document.getElementById('essay-input').value.trim();
+            const feedback = document.getElementById('q-feedback');
+            if (val.length < 3) {
+                feedback.classList.remove('hidden');
+                feedback.className = "text-sm font-bold mt-2 text-rose-500";
+                feedback.innerText = "tulis dikit aja jangan kosong yaa.";
+                return;
+            }
+            playSound('win');
+            essayAnswers.push({ q: q.question, a: val });
+            showMyReply(q.balasanKamu);
+        }
+
+        // Menampilkan balasan/kata-kata khusus dari kamu di dalam modal
+        function showMyReply(replyText) {
+            document.getElementById('q-feedback').classList.add('hidden');
+            document.getElementById('q-text').innerText = "dari aku buat kamu:";
+            document.getElementById('q-body').innerHTML = `
+                <div class="bg-[#FFE066]/40 border-[3px] border-[#2D1E17] rounded-2xl p-4 mb-4 text-sm font-bold text-[#2D1E17] leading-relaxed">
+                    "${replyText}"
+                </div>
+                <button onclick="closeQuestion()" class="btn-game w-full bg-[#2ECC71] text-white font-bold py-3 rounded-2xl">
+                lanjut masak
+                </button>
+            `;
+        }
+
+        function closeQuestion() {
+            const modal = document.getElementById('question-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            if (currentCallback) currentCallback();
+        }
+
+        /* =====================================================================
+           ENDING SCREEN
+           ===================================================================== */
+        function showEnding() {
+            stepIndicator.innerText = "9/9";
+            overallProgress.style.width = "100%";
+            playSound('win');
+            updateChef("nasgor 2027 siap dihidangkan! makasih udah main.", "excited");
+            confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
+
+            const waText = encodeURIComponent(
+                `halo sayangnya aku! me udah selesai masak nasgor dan cuci piringnyaa.\n\njawaban esai aku:\n` +
+                essayAnswers.map((item, i) => `${i+1}. "${item.a}"`).join('\n')
+            );
+            const waUrl = gameConfig.noWhatsAppKamu
+                ? `https://wa.me/${gameConfig.noWhatsAppKamu}?text=${waText}`
+                : `https://wa.me/?text=${waText}`;
+
+            gameArea.innerHTML = `
+                <div class="bg-[#FFFDF9] border-[3px] border-[#2D1E17] rounded-3xl p-4 w-full max-w-[340px] shadow-[5px_5px_0_#2D1E17] text-center animate-pop max-h-full overflow-y-auto">
+                    <span class="inline-block bg-[#FFE066] border-2 border-[#2D1E17] text-[#2D1E17] text-[10px] font-bold px-3 py-0.5 rounded-full mb-1 uppercase">
+                        chef bintang 5
+                    </span>
+                    <h2 class="text-xl font-bold text-[#2D1E17] mb-2">nasgor 2027 jadi!</h2>
+                    <p class="text-xs text-[#5D4037] leading-relaxed mb-3">${gameConfig.pesanAkhir}</p>
+                    
+                    <!-- Kotak Kata-Kata dari Kamu -->
+                    <div class="bg-[#FFE066]/35 border-2 border-[#2D1E17] rounded-2xl p-3 mb-3 text-left">
+                        <p class="text-[10px] font-bold text-[#D35400] mb-1">kata-kata dari aku:</p>
+                        <p class="text-xs text-[#2D1E17] leading-relaxed">${gameConfig.catatanDariAku}</p>
+                    </div>
+
+                    <div class="text-left space-y-2 mb-4">
+                        ${essayAnswers.map((item, i) => `
+                            <div class="bg-[#FFF4E0] border-2 border-[#2D1E17] rounded-xl p-2">
+                                <p class="text-[10px] font-bold text-[#E67E22]">jawaban #${i+1}</p>
+                                <p class="text-xs text-[#2D1E17] italic">"${item.a}"</p>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <a href="${waUrl}" target="_blank" class="btn-game block w-full bg-[#2ECC71] text-white font-bold py-2.5 rounded-xl text-sm mb-2">
+                        kirim jawaban ke whatsapp
+                    </a>
+                    <button onclick="location.reload()" class="btn-game w-full bg-[#FF6B6B] text-white font-bold py-2.5 rounded-xl text-sm">
+                        main lagi
+                    </button>
+                </div>
+            `;
+        }
+
+        showStartScreen();
+    </script>
+</body>
+</html>
